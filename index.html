@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lava Rápido Fernandes</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --blue: #1B9ED4;
+    --blue-dark: #0d7aaa;
+    --blue-light: #5ec8f0;
+    --white: #ffffff;
+    --off-white: #e8f7fd;
+    --text: #0a3d55;
+    --accent: #f0c040;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Nunito', sans-serif; background: var(--off-white); color: var(--text); overflow-x: hidden; }
+
+  /* HEADER */
+  header {
+    position: fixed; width: 100%; top: 0; z-index: 100;
+    background: rgba(13,122,170,0.96); backdrop-filter: blur(10px);
+    padding: 14px 40px; display: flex; align-items: center;
+    justify-content: space-between; box-shadow: 0 2px 20px rgba(0,0,0,0.2);
+  }
+  .logo-area { display: flex; align-items: center; gap: 14px; }
+  .logo-icon { width: 50px; height: 50px; }
+  .logo-text span { display: block; font-family: 'Bebas Neue', sans-serif; font-size: 1.7rem; color: var(--white); letter-spacing: 2px; }
+  .logo-text small { font-size: 0.82rem; color: var(--blue-light); font-weight: 700; letter-spacing: 4px; text-transform: uppercase; }
+  nav a { color: var(--white); text-decoration: none; margin-left: 22px; font-weight: 700; font-size: 0.82rem; letter-spacing: 1px; text-transform: uppercase; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0d7aaa 0%, #1B9ED4 55%, #5ec8f0 100%);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 20px 70px; position: relative; overflow: hidden;
+  }
+  .hero::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse at 70% 50%, rgba(255,255,255,0.07) 0%, transparent 60%); }
+  .drops { position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+  .drop { position:absolute; width:4px; border-radius:50%; background:rgba(255,255,255,0.3); animation: fall linear infinite; }
+  @keyframes fall { 0%{transform:translateY(-20px);opacity:0} 10%{opacity:1} 90%{opacity:.4} 100%{transform:translateY(110vh);opacity:0} }
+  .hero-content { position:relative; z-index:2; }
+  .hero-badge { display:inline-block; background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.4); color:var(--white); padding:6px 20px; border-radius:50px; font-size:0.78rem; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:22px; animation:fadeUp .8s ease both; }
+  .hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(3.5rem,10vw,7rem); color:var(--white); line-height:.95; letter-spacing:3px; animation:fadeUp .9s ease .1s both; }
+  .hero h1 em { display:block; font-style:normal; color:var(--accent); }
+  .hero p { margin-top:18px; font-size:1.12rem; color:rgba(255,255,255,0.88); max-width:500px; margin-left:auto; margin-right:auto; line-height:1.65; animation:fadeUp 1s ease .2s both; }
+  .hero-btns { margin-top:34px; display:flex; gap:14px; justify-content:center; flex-wrap:wrap; animation:fadeUp 1s ease .3s both; }
+  .btn { padding:14px 32px; border-radius:50px; font-weight:800; font-size:0.93rem; text-decoration:none; letter-spacing:1px; text-transform:uppercase; transition:transform .2s, box-shadow .2s; display:inline-block; }
+  .btn:hover { transform:translateY(-3px); box-shadow:0 10px 30px rgba(0,0,0,0.2); }
+  .btn-primary { background:var(--accent); color:var(--text); }
+  .btn-secondary { background:rgba(255,255,255,0.14); border:2px solid rgba(255,255,255,0.55); color:var(--white); }
+  .hero-wave { position:absolute; bottom:-2px; left:0; width:100%; line-height:0; }
+
+  /* SHARED */
+  section { padding: 80px 20px; }
+  .section-tag { display:inline-block; background:var(--blue-light); color:var(--blue-dark); padding:4px 16px; border-radius:50px; font-size:0.73rem; font-weight:800; letter-spacing:3px; text-transform:uppercase; margin-bottom:10px; }
+  .section-title { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.2rem,5vw,3.2rem); color:var(--blue-dark); line-height:1; letter-spacing:2px; }
+  .section-sub { margin-top:12px; font-size:1rem; color:#4a7a8a; line-height:1.65; }
+
+  /* SERVICES */
+  .services-section { background:var(--white); }
+  .services-inner { max-width:1100px; margin:0 auto; text-align:center; }
+  .services-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:26px; margin-top:48px; }
+  .service-card { background:var(--off-white); border-radius:24px; padding:40px 30px; position:relative; overflow:hidden; transition:transform .3s, box-shadow .3s; border:2px solid transparent; }
+  .service-card:hover { transform:translateY(-8px); box-shadow:0 20px 50px rgba(27,158,212,0.18); border-color:var(--blue-light); }
+  .service-card .card-bg { position:absolute; top:-30px; right:-30px; width:120px; height:120px; border-radius:50%; background:linear-gradient(135deg,var(--blue-light),var(--blue)); opacity:.1; }
+  .service-icon { font-size:3.5rem; margin-bottom:14px; display:block; }
+  .service-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.6rem; letter-spacing:2px; color:var(--blue-dark); margin-bottom:8px; }
+  .service-card p { font-size:0.9rem; color:#557; margin-bottom:20px; line-height:1.55; }
+  .price-tag { display:inline-block; background:linear-gradient(135deg,var(--blue),var(--blue-dark)); color:var(--white); padding:10px 28px; border-radius:50px; font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; box-shadow:0 6px 20px rgba(27,158,212,0.3); }
+
+  /* WHY US */
+  .why-section { background:linear-gradient(135deg,#0d7aaa,#1B9ED4); }
+  .why-inner { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:1fr 1fr; gap:60px; align-items:center; }
+  .why-text .section-title { color:var(--white); }
+  .why-text .section-tag { background:rgba(255,255,255,0.2); color:var(--white); }
+  .why-text .section-sub { color:rgba(255,255,255,0.82); }
+  .why-list { list-style:none; margin-top:28px; display:flex; flex-direction:column; gap:14px; }
+  .why-list li { display:flex; align-items:center; gap:14px; color:var(--white); font-weight:700; font-size:1rem; }
+  .why-list li span { width:36px; height:36px; background:rgba(255,255,255,0.18); border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .why-visual { display:flex; flex-direction:column; gap:14px; }
+  .stat-box { background:rgba(255,255,255,0.14); border:1px solid rgba(255,255,255,0.22); border-radius:20px; padding:22px 26px; backdrop-filter:blur(10px); }
+  .stat-box strong { font-family:'Bebas Neue',sans-serif; font-size:2.8rem; color:var(--accent); letter-spacing:2px; display:block; line-height:1; }
+  .stat-box span { color:rgba(255,255,255,0.82); font-size:0.88rem; font-weight:600; }
+
+  /* TEAM */
+  .team-section { background:var(--white); }
+  .team-inner { max-width:900px; margin:0 auto; text-align:center; }
+  .team-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:30px; margin-top:48px; }
+  .team-card { background:var(--off-white); border-radius:24px; padding:38px 28px 32px; transition:transform .3s, box-shadow .3s; border:2px solid transparent; }
+  .team-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(27,158,212,0.15); border-color:var(--blue-light); }
+  .team-avatar { width:88px; height:88px; border-radius:50%; background:linear-gradient(135deg,var(--blue),var(--blue-dark)); display:flex; align-items:center; justify-content:center; margin:0 auto 18px; font-size:2.4rem; box-shadow:0 8px 24px rgba(27,158,212,0.3); }
+  .team-card h3 { font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px; color:var(--blue-dark); margin-bottom:5px; }
+  .team-card .role { font-size:0.8rem; font-weight:800; letter-spacing:2px; text-transform:uppercase; color:var(--blue); margin-bottom:12px; }
+  .team-card p { font-size:0.9rem; color:#557; line-height:1.6; }
+
+  /* TESTIMONIALS */
+  .testimonials-section { background:var(--off-white); }
+  .testimonials-inner { max-width:1000px; margin:0 auto; text-align:center; }
+  .testimonials-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:24px; margin-top:48px; }
+  .testimonial-card { background:var(--white); border-radius:20px; padding:28px 24px; text-align:left; box-shadow:0 4px 24px rgba(27,158,212,0.08); border:2px solid transparent; transition:border-color .2s; }
+  .testimonial-card:hover { border-color:var(--blue-light); }
+  .stars { color:var(--accent); font-size:1.1rem; margin-bottom:12px; letter-spacing:2px; }
+  .testimonial-card blockquote { font-size:0.93rem; color:#334; line-height:1.65; font-style:italic; margin-bottom:18px; }
+  .testimonial-author { display:flex; align-items:center; gap:12px; }
+  .author-avatar { width:42px; height:42px; border-radius:50%; background:linear-gradient(135deg,var(--blue-light),var(--blue)); display:flex; align-items:center; justify-content:center; font-size:1.1rem; flex-shrink:0; }
+  .author-info strong { display:block; font-size:0.9rem; color:var(--blue-dark); }
+  .author-info span { font-size:0.77rem; color:#889; }
+
+  /* LOCATION */
+  .location-section { background:var(--white); }
+  .location-inner { max-width:1000px; margin:0 auto; text-align:center; }
+  .map-wrapper { margin-top:40px; border-radius:24px; overflow:hidden; box-shadow:0 12px 40px rgba(27,158,212,0.18); border:3px solid var(--blue-light); }
+  .map-wrapper iframe { display:block; width:100%; height:420px; border:0; }
+
+  /* CONTACT */
+  .contact-section { background:var(--off-white); }
+  .contact-inner { max-width:660px; margin:0 auto; text-align:center; }
+  .contact-card { background:var(--white); border-radius:28px; padding:46px 36px; margin-top:36px; box-shadow:0 10px 50px rgba(27,158,212,0.1); border:2px solid var(--off-white); }
+  .contact-card p { font-size:1rem; color:#4a7a8a; line-height:1.7; }
+  .phone-display { display:flex; align-items:center; justify-content:center; gap:10px; margin-top:18px; font-size:1.35rem; font-weight:800; color:var(--blue-dark); }
+  .whatsapp-btn { display:inline-flex; align-items:center; gap:12px; background:#25D366; color:white; padding:18px 40px; border-radius:50px; font-weight:800; font-size:1.06rem; text-decoration:none; letter-spacing:1px; margin-top:22px; transition:transform .2s, box-shadow .2s; box-shadow:0 8px 28px rgba(37,211,102,0.32); }
+  .whatsapp-btn:hover { transform:translateY(-3px); box-shadow:0 14px 40px rgba(37,211,102,0.42); }
+
+  /* FOOTER */
+  footer { background:#0a3d55; color:rgba(255,255,255,0.65); text-align:center; padding:28px 20px; font-size:0.84rem; }
+  footer strong { color:var(--blue-light); }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+  @media(max-width:768px){
+    header { padding:12px 18px; }
+    nav { display:none; }
+    .why-inner { grid-template-columns:1fr; }
+    .contact-card { padding:30px 18px; }
+    .map-wrapper iframe { height:300px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo-area">
+    <svg class="logo-icon" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="26" cy="26" r="26" fill="rgba(255,255,255,0.15)"/>
+      <path d="M10 30 Q14 16 26 18 Q38 16 42 30 L40 34 H12 Z" stroke="white" stroke-width="1.8" fill="none"/>
+      <path d="M16 34 L14 40 H18 L19 36 H33 L34 40 H38 L36 34" stroke="white" stroke-width="1.8" fill="none"/>
+      <circle cx="18" cy="37" r="2.5" stroke="white" stroke-width="1.5" fill="none"/>
+      <circle cx="34" cy="37" r="2.5" stroke="white" stroke-width="1.5" fill="none"/>
+      <path d="M18 24 Q20 20 26 20 Q32 20 34 24" stroke="#5ec8f0" stroke-width="1.8" fill="none"/>
+      <path d="M8 20 Q6 14 10 12 Q12 18 10 22" fill="#5ec8f0" opacity="0.7"/>
+      <path d="M10 22 Q7 17 9 13 Q13 19 12 24" fill="#5ec8f0" opacity="0.5"/>
+    </svg>
+    <div class="logo-text">
+      <span>Lava Rápido</span>
+      <small>Fernandes</small>
+    </div>
+  </div>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#por-que">Por Que Nós?</a>
+    <a href="#equipe">Equipe</a>
+    <a href="#depoimentos">Depoimentos</a>
+    <a href="#localizacao">Localização</a>
+    <a href="#contato">Contato</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="drops" id="drops"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ Lava-Jato Profissional em São Raimundo</div>
+    <h1>Seu Veículo<em>Brilhando</em>de Verdade</h1>
+    <p>A gente trata o seu carro como se fosse nosso. Lavagem caprichada, preço honesto e atendimento com sorriso no rosto 😊</p>
+    <div class="hero-btns">
+      <a href="#servicos" class="btn btn-primary">Ver Preços</a>
+      <a href="https://wa.me/5599981763335?text=Olá!%20Quero%20agendar%20uma%20lavagem." class="btn btn-secondary" target="_blank">📲 Falar no WhatsApp</a>
+    </div>
+  </div>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C360,80 1080,0 1440,40 L1440,80 L0,80 Z" fill="#ffffff"/>
+    </svg>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="servicos">
+  <div class="services-inner">
+    <div class="section-tag">💧 Tabela de Preços</div>
+    <h2 class="section-title">Nossos Serviços</h2>
+    <p class="section-sub">Simples assim: você chega, a gente cuida do resto. Confira os valores abaixo:</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="card-bg"></div>
+        <span class="service-icon">🏍️</span>
+        <h3>Moto</h3>
+        <p>Lavagem completa da sua moto com atenção a cada cantinho. Sai daqui parecendo nova!</p>
+        <div class="price-tag">R$ 30,00</div>
+      </div>
+      <div class="service-card">
+        <div class="card-bg"></div>
+        <span class="service-icon">🚗</span>
+        <h3>Carro Pequeno</h3>
+        <p>Hatch, sedan compacto e similares. A gente lava tudo direitinho, sem pressa e sem descuido.</p>
+        <div class="price-tag">R$ 60,00</div>
+      </div>
+      <div class="service-card">
+        <div class="card-bg"></div>
+        <span class="service-icon">🚙</span>
+        <h3>Carro Grande</h3>
+        <p>SUV, caminhonete, van — quanto maior, mais cuidado a gente coloca. Pode deixar com a gente!</p>
+        <div class="price-tag">R$ 70,00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="por-que">
+  <div class="why-inner">
+    <div class="why-text">
+      <div class="section-tag">⭐ Diferenciais</div>
+      <h2 class="section-title">Por Que Nos Escolher?</h2>
+      <p class="section-sub">Não é só lavagem — é cuidado de verdade. A família Fernandes coloca o coração em cada serviço, porque a gente sabe o quanto o seu veículo é importante pra você.</p>
+      <ul class="why-list">
+        <li><span>⚡</span> Atendimento rápido sem perder a qualidade</li>
+        <li><span>💎</span> Produtos de limpeza de primeira</li>
+        <li><span>🤝</span> Preço justo, sem surpresa no final</li>
+        <li><span>🌊</span> Cada cantinho limpo com capricho</li>
+        <li><span>😊</span> Bom humor e simpatia do início ao fim</li>
+      </ul>
+    </div>
+    <div class="why-visual">
+      <div class="stat-box">
+        <strong>100%</strong>
+        <span>Satisfação garantida — se não ficou bom, a gente refaz</span>
+      </div>
+      <div class="stat-box">
+        <strong>+500</strong>
+        <span>Veículos lavados e clientes satisfeitos</span>
+      </div>
+      <div class="stat-box">
+        <strong>Família</strong>
+        <span>Negócio familiar com atendimento personalizado</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section" id="equipe">
+  <div class="team-inner">
+    <div class="section-tag">👋 Quem Somos</div>
+    <h2 class="section-title">A Família por Trás do Serviço</h2>
+    <p class="section-sub">Somos a família Fernandes — trabalhamos juntos com orgulho e dedicação pra deixar o seu veículo sempre impecável.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="data:image/jpeg;base64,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" alt="Antonio Fernandes" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block;box-shadow:0 8px 24px rgba(27,158,212,0.3);">
+        <h3>Antônio Fernandes</h3>
+        <div class="role">Fundador & Responsável</div>
+        <p>O Antônio é quem garante que cada serviço saia do jeito certo. Com experiência e dedicação, ele está sempre de olho nos detalhes que fazem a diferença.</p>
+      </div>
+      <div class="team-card">
+        <img src="data:image/jpeg;base64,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" alt="Felipe Fernandes" style="width:90px;height:90px;border-radius:50%;object-fit:cover;margin:0 auto 18px;display:block;box-shadow:0 8px 24px rgba(27,158,212,0.3);">
+        <h3>Felipe Fernandes</h3>
+        <div class="role">Co-fundador & Sócio</div>
+        <p>O Felipe traz simpatia e energia ao negócio. Com ele, o atendimento é sempre acolhedor e o serviço, bem feito. É a mão jovem e dedicada do lava-jato.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section" id="depoimentos">
+  <div class="testimonials-inner">
+    <div class="section-tag">💬 Depoimentos</div>
+    <h2 class="section-title">O Que Nossos Clientes Dizem</h2>
+    <p class="section-sub">Nada melhor do que a palavra de quem já confiou no nosso trabalho 💙</p>
+    <div class="testimonials-grid">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Minha moto saiu reluzindo! O Felipe é muito caprichoso, nota 10 no atendimento. Já virou meu lava-jato fixo aqui em São Raimundo."</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">😊</div>
+          <div class="author-info">
+            <strong>Carlos Eduardo</strong>
+            <span>Cliente há 1 ano</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Levei minha caminhonete e fiquei impressionado com o resultado. Preço justo e a equipe é muito simpática. Super recomendo!"</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">🙂</div>
+          <div class="author-info">
+            <strong>Marcos Vinícius</strong>
+            <span>Cliente frequente</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Atendimento maravilhoso! O Antônio é muito atencioso. Meu carro nunca esteve tão limpo. Não troco esse lava-jato por nenhum outro da cidade!"</blockquote>
+        <div class="testimonial-author">
+          <div class="author-avatar">😄</div>
+          <div class="author-info">
+            <strong>Ana Paula</strong>
+            <span>Cliente satisfeita</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="location-section" id="localizacao">
+  <div class="location-inner">
+    <div class="section-tag">📍 Onde Estamos</div>
+    <h2 class="section-title">Nossa Localização</h2>
+    <p class="section-sub">Estamos em São Raimundo das Mangabeiras — MA. Vem nos visitar, a gente te espera com prazer!</p>
+    <div class="map-wrapper">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3978.4!2d-45.4819!3d-7.0228!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zN8KwMDEnMjIuMSJTIDQ1wrAyOCc1NS4yIlc!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contato">
+  <div class="contact-inner">
+    <div class="section-tag">📞 Fale Com a Gente</div>
+    <h2 class="section-title">Vamos Conversar?</h2>
+    <div class="contact-card">
+      <p>Quer agendar sua lavagem ou tem alguma dúvida? É só chamar no WhatsApp — a gente responde rapidinho e já marca o melhor horário pra você! 😊</p>
+      <div class="phone-display">📱 (99) 98176-3335</div>
+      <a href="https://wa.me/5599981763335?text=Olá!%20Quero%20agendar%20uma%20lavagem." class="whatsapp-btn" target="_blank">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 <strong>Lava Rápido Fernandes</strong> — Feito com 💙 por Felipe & Antônio Fernandes</p>
+  <p style="margin-top:6px;">📍 São Raimundo das Mangabeiras, Maranhão &nbsp;|&nbsp; 📱 (99) 98176-3335</p>
+</footer>
+
+<script>
+  const container = document.getElementById('drops');
+  for (let i = 0; i < 28; i++) {
+    const drop = document.createElement('div');
+    drop.className = 'drop';
+    drop.style.left = Math.random() * 100 + '%';
+    drop.style.height = (Math.random() * 55 + 25) + 'px';
+    drop.style.animationDuration = (Math.random() * 3 + 2.5) + 's';
+    drop.style.animationDelay = (Math.random() * 6) + 's';
+    drop.style.opacity = Math.random() * 0.4;
+    container.appendChild(drop);
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.animation = 'fadeUp 0.65s ease both';
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .stat-box, .contact-card, .team-card, .testimonial-card').forEach(el => {
+    el.style.opacity = '0';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
